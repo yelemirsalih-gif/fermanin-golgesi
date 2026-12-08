@@ -6,7 +6,7 @@ kayit_yeri = "kayitlar/otomatik.json"
 def yeni_durum(isim) :
     d={}
     d["isim"]=isim
-    s["bolum"]=1
+    d["bolum"]=1
     d["sahne"]="kopya"
     d["degerler"]={"itibar" : 3, "nufuz" : 2, "sir" : 0, "tehlike":1}
     d["iliskiler"]={"sinan":5, "dilruba" : 2, "hamza" : 3, "orhan" : 2}
@@ -74,7 +74,7 @@ def secim_uygula(durum,secim):
     if "bayraklar" in secim:
         for ad in secim["bayraklar"]:
             durum["bayraklar"][ad]=secim["bayraklar"][ad]
-    durum["gesmis"].append({"sahne" : durum["sahne"], "secim":secim["yazi"]})
+    durum["gecmis"].append({"sahne" : durum["sahne"], "secim":secim["yazi"]})
     durum["sahne"]=secim["sonraki"]
 
 def sonu_bul(durum):
@@ -93,13 +93,13 @@ def sonu_bul(durum):
             return "sessiz"
     return "golgede"
 def son_goster(durum,anahtar):
-    son = SONLARI[anahtar]
+    son = SONLAR[anahtar]
     print()
     print("=" * 40)
     print(son["baslik"])
     print("=" *40)
     print()
-    metin=son[metin]
+    metin=son["metin"]
     print(metin)
     print()
     b = durum["bayraklar"]
@@ -131,12 +131,12 @@ def son_goster(durum,anahtar):
     print("Itibar:" , durum["degerler"]["itibar"])
     print("Nufuz:", durum["degerler"]["nufuz"])
     print("Sir:",durum["degerler"]["sir"])
-    print("Tehlike:", durum["degerler"][tehlike])
+    print("Tehlike:", durum["degerler"]["tehlike"])
     print()
     input("Devam etmek için Enter a bas")
 def oyna(durum):
     while True:
-        sahne_no ==durum["sahne"]
+        sahne_no =durum["sahne"]
         if sahne_no == "SON":
             anahtar = sonu_bul(durum)
             durum["bitti"] = True
@@ -159,7 +159,7 @@ def oyna(durum):
             temizle()
             print("=" * 40)
             print(str(durum["bolum"])+ ". BOLUM")
-            print(bolumler[durum["bolum"]][0]+ " - " + BOLUMLER[durum["bolum"]][1])
+            print(BOLUMLER[durum["bolum"]][0]+ " - " + BOLUMLER[durum["bolum"]][1])
             print("=" * 40)
             input("Devam etmek için enter a bas")
         temizle()
@@ -219,7 +219,7 @@ def oyna(durum):
                         metin=metin+"\n\n"+sahne["metin_ortak"]
                 if "hamza_red" in b:
                     if b["hamza_red"]==True:
-                        meitn=metin + "\n\n" + sahne["metin_red"]
+                        metin=metin + "\n\n" + sahne["metin_red"]
             if sahne_no == "orhan_ses":
                 if "orhan_cevap "in b:
                     if b["orhan_cevap"]==True:
@@ -244,7 +244,7 @@ def oyna(durum):
                         metin=metin+"\n\n" + sahne["metin_derhal"]
                 if "sefer_tedbirli" in b:
                     if b["sefer_tedbirli"] == True:
-                        metin=metin["\n\n"]+sahne["metin_tedbirli"]
+                        metin=metin+"\n\n"+sahne["metin_tedbirli"]
                 if "sefer_degisti" in b:
                     if b["sefer_degisti"] == True:
                         metin=metin + "\n\n" + sahne["metin_degisti"]
@@ -268,7 +268,7 @@ def oyna(durum):
             if sahne_no =="gece_ziyaret":
                 if "riza_kusur" in b:
                     if b["riza_kusur"] == True:
-                        secenkler.append(sahne["ek_secenekler"][0])
+                        secenekler.append(sahne["ek_secenekler"][0])
             if sahne_no == "ferman_1":
                 kontrol=False
                 if "sessiz_sayilar" in b:
@@ -292,7 +292,7 @@ def oyna(durum):
             if sahne_no == "ferman_2":
                 if "arz_bekletildi" in b:
                     if b["arz_bekletildi"] == True:
-                        seceneklerr.append(sahne["ek_secenekler"][0])
+                        secenekler.append(sahne["ek_secenekler"][0])
             if sahne_no == "ferman_3":
                 if "dilruba_borclu" in b:
                     if b["diruba_borclu"] == True:
@@ -312,7 +312,7 @@ def oyna(durum):
                 if d["itibar"]>=8:
                     if d["nufuz"] >=6:
                         secenekler.append(sahne["ek_secenekler"][0])
-        print("Itibar:", d["itibar","Nufuz:", d["nufuz"],"Sir:", d["sir"], "Tehlike:", d["tehlike"]])
+        print("Itibar:", d["itibar"],"Nufuz:", d["nufuz"],"Sir:", d["sir"], "Tehlike:", d["tehlike"])
         print()
         i=0
         while i< len(secenekler):
@@ -343,7 +343,7 @@ def oyna(durum):
                     if sira<= len(secenekler):
                         secim=secenekler[sira - 1]
                         continue
-            print("1 ile", len(""secenekler),"arasinda bir sayi yaz")
+            print("1 ile", len("secenekler"),"arasinda bir sayi yaz")
         secim_uygula(durum,secim)
         kaydet(durum)
 
@@ -386,12 +386,38 @@ def menu():
         if cevap=="1":
             if veri != None:
                 if veri["bitti"]==False:
-                    onay_input("Mevcut kayit silinecek .Emin misin? (e/h)")
+                    onay = onay_input("Mevcut kayit silinecek .Emin misin? (e/h)")
                     onay=onay.lower()
                     if onay != "e":
                         if onay != "evet":
                             continue
-            isim =input()
+            isim =input("Adin ne katip?")
+            isim=isim.strip()
+            if isim=="":
+                isim ="Katip"
+            if len(isim)>24:
+                isim=isim[:24]
+            durum=yeni_durum(isim)
+            kaydet(durum)
+            oyna(durum)
+        elif cevap=="2":
+            if veri==None:
+                print("Kayit bulunamadi")
+                input("Enter a bas.")
+                continue
+            if veri["bitti"]==True:
+                print("Bu kayit bitmis.Yeni oyun baslat")
+                input("Enter a bas")
+                continue
+            durum=yukle()
+            oyna(durum)
+        elif cevap=="3" or cevap =="q":
+            print("Kalem masada kaldi.")
+            return
+        else:
+            print("1,2 ya da 3 yaz.")
+menu()
+
 
         
 
