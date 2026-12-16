@@ -106,7 +106,7 @@ HIKAYE = {
             "yazi":"Doğruca Sinan Efendi'ye götür.",
             "etki":{"sir":1},
             "iliskiler":{"sinan":1},
-            "bayraklar":{"sinan_sayilar":True}
+            "bayraklar":{"sinan_sayilar":True},
             "sonraki":"ferman_1",
             },
             {
@@ -118,7 +118,7 @@ HIKAYE = {
             },
             {
                 "yazi":"Kimseye gösterme.Kağıdı aklında tut.",
-                "etki":{"sir":1,"tehlike":-1}
+                "etki":{"sir":1,"tehlike":-1},
                 "bayraklar":{"sessiz_sayilar":True},
                 "sonraki":"ferman_1"
             },
@@ -218,7 +218,7 @@ HIKAYE = {
                 "yazi":"Reddet.Bu defteri temize çekmem.",
                 "etki":{"itibar":1},
                 "iliskiler":{"hamza_red":True},
-                "bayraklar",
+                "bayraklar":{"hamza_reddetti":True},
                 "sonraki":"riza_kontrol",
             },
             {
@@ -248,7 +248,7 @@ HIKAYE = {
             },
             {
                 "yazi":"Doğrudan Sinan Efendi'ye çık.",
-                "etki":"{"itibar":1,"tehlike":-1},
+                "etki":{"itibar":1,"tehlike":-1},
                 "iliskiler":{"sinan":1},
                 "bayraklar":{"sinan_sigin":True},
                 "sonraki":"ferman_2",
@@ -280,7 +280,7 @@ HIKAYE = {
             },
             {
                 "yazi":'Yumusat."Bazı suistimaller" de, geç.',
-                "etki":"{"nufuz"}:1,
+                "etki":{"nufuz":1},
                 "iliskiler":{"hamza":1},
                 "bayraklar":{"arz_yumusak":True},
                 "sonraki":"mektup",
@@ -345,7 +345,7 @@ HIKAYE = {
                 "yazi":"Satırı sil.Haseki'ye bir borç ver.",
                 "etki":{"sir":1,"tehlike":1},
                 "iliskiler":{"dilruba":2},
-                "bayraklar"{"dilruba_borclu":True},
+                "bayraklar":{"dilruba_borclu":True},
                 "sonraki":"orhan_ses",
             },
             {
@@ -378,7 +378,7 @@ HIKAYE = {
             {
                 "yazi":"Söz ver. Adını listeye yazacağım.",
                 "etki":{"tehlike":1},
-                "iliskiler":{"orhan"2},
+                "iliskiler":{"orhan":2},
                 "bayraklar":{"orhan_soz":True},
                 "sonraki":"ferman_3",
             },
@@ -424,7 +424,7 @@ HIKAYE = {
             },
             {
                 "yazi":"Listeyi olduğu gibi bırak, bir kopyasını al.",
-                "etki".{"sir":1,"tehlike":1},
+                "etki":{"sir":1,"tehlike":1},
                 "bayraklar":{"Liste_kopyasi":True},
                 "sonraki":"nisan_gece",
             },
@@ -652,7 +652,7 @@ HIKAYE = {
     "secenekler":[
         {
             "yazi":"Her şeyi inkar et.",
-            "etki":"{"tehlike":2},
+            "etki":{"tehlike":2},
             "sonraki":"sinan_masa",
         },
     ],
@@ -742,6 +742,7 @@ HIKAYE = {
         },
     ],
 },
+}
 SONLAR ={
     "yukseliş":{
         "baslik":"Yükseliş - Kalemin Sultanı",
@@ -782,5 +783,4 @@ SONLAR ={
     },
 
 
-}
 }

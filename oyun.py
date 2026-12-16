@@ -66,16 +66,20 @@ def defter(durum):
 def secim_uygula(durum,secim):
     if "etki" in secim:
         for ad in secim["etki"]:
-            durum["degerler"][ad]=durum["degerler"][ad]+ secim["etki"][ad]
+            durum["degerler"][ad] = durum["degerler"][ad] + secim["etki"][ad]
             if durum["degerler"][ad] > 10:
-                durum["degerler"]=10
-            if durum["iliskiler"][ad] < 0 :
-                durum["iliskiler"][ad]=0
+                durum["degerler"][ad] = 10
+            if durum["degerler"][ad] < 0:
+                durum["degerler"][ad] = 0
+    if "iliskiler" in secim:
+        for ad in secim["iliskiler"]:
+            if ad in durum["iliskiler"]:
+                durum["iliskiler"][ad] = durum["iliskiler"][ad] + secim["iliskiler"][ad]
     if "bayraklar" in secim:
         for ad in secim["bayraklar"]:
-            durum["bayraklar"][ad]=secim["bayraklar"][ad]
-    durum["gecmis"].append({"sahne" : durum["sahne"], "secim":secim["yazi"]})
-    durum["sahne"]=secim["sonraki"]
+            durum["bayraklar"][ad] = secim["bayraklar"][ad]
+    durum["gecmis"].append({"sahne": durum["sahne"], "secim": secim["yazi"]})
+    durum["sahne"] = secim["sonraki"]
 
 def sonu_bul(durum):
     d=durum["degerler"]
@@ -254,64 +258,58 @@ def oyna(durum):
         print(metin)
         print()
 
-        secenekler=[]
-        if ozel=="sinan":
+        secenekler = []
+        if ozel == "sinan":
             for s in sahne["secenekler_sinan"]:
                 secenekler.append(s)
         elif ozel == "dilruba":
-            for s  in sahne["secenekler_dilruba"]:
+            for s in sahne["secenekler_dilruba"]:
                 secenekler.append(s)
         elif ozel == "hamza":
             for s in sahne["secenekler_hamza"]:
                 secenekler.append(s)
+        else:
+            for s in sahne["secenekler"]:
+                secenekler.append(s)
+            if sahne_no == "gece_ziyaret":
+                if "riza_kusur" in b and b["riza_kusur"] == True:
+                    secenekler.append(sahne["ek_secenekler"][0])
 
-            if sahne_no =="gece_ziyaret":
-                if "riza_kusur" in b:
-                    if b["riza_kusur"] == True:
-                        secenekler.append(sahne["ek_secenekler"][0])
-            if sahne_no == "ferman_1":
-                kontrol=False
-                if "sessiz_sayilar" in b:
-                    if b["sessiz_sayilar"] == True:
-                        kontrol=True
-                if "hamza_sayilar" in b:
-                    if b["hamza_sayilar"] == True:
-                        kontrol=True
-                if kontrol==True:
-                    secenekler.append(sahne["ek_secenekler"][0]) 
-            if sahne_no == "riza_kontrol":
-                kontrol=False
-                if "balaban_berat" in b:
-                    if b["balaban_berat"] == True:
-                        kontrol =True
-                if "balaban_engellendi" in b:
-                    if b["balaban_engellendi"] == True:
-                        kontrol =True
-                if kontrol == True:
-                    secenekler.append(sahne["ek_secenekler"][0])
-            if sahne_no == "ferman_2":
-                if "arz_bekletildi" in b:
-                    if b["arz_bekletildi"] == True:
-                        secenekler.append(sahne["ek_secenekler"][0])
-            if sahne_no == "ferman_3":
-                if "dilruba_borclu" in b:
-                    if b["diruba_borclu"] == True:
-                        secenekler.append(sahne["ek_secenekler"][0])
-            if sahne_no == "ferman_4":
-                if "sinan_uyari" in b:
-                    if b["sinan_uyari"] == True:
-                        secenekler.append(sahne["ek_secenekler"][0])
-            if sahne_no == "teftis":
-                if "riza_kusur" in b:
-                    secenekler.append(sahne["ek_secenekler"][0])
-                if d["sir"] >= 5:
-                    secenekler.append(sahne["ek_secenekler"][1])
-                if durum["iliskiler"]["sinan"] >= 7:
-                    secenekler.append(sahne["ek_secenekler"][2])
-            if sahne_no == "son_gece":
-                if d["itibar"]>=8:
-                    if d["nufuz"] >=6:
-                        secenekler.append(sahne["ek_secenekler"][0])
+        if sahne_no == "ferman_1":
+            kontrol = False
+            if "sessiz_sayilar" in b and b["sessiz_sayilar"] == True:
+                kontrol = True
+            if "hamza_sayilar" in b and b["hamza_sayilar"] == True:
+                kontrol = True
+            if kontrol == True:
+                secenekler.append(sahne["ek_secenekler"][0])
+        if sahne_no == "riza_kontrol":
+            kontrol = False
+            if "balaban_berat" in b and b["balaban_berat"] == True:
+                kontrol = True
+            if "balaban_engellendi" in b and b["balaban_engellendi"] == True:
+                kontrol = True
+            if kontrol == True:
+                secenekler.append(sahne["ek_secenekler"][0])
+        if sahne_no == "ferman_2":
+            if "arz_bekletildi" in b and b["arz_bekletildi"] == True:
+                secenekler.append(sahne["ek_secenekler"][0])
+        if sahne_no == "ferman_3":
+            if "dilruba_borclu" in b and b["dilruba_borclu"] == True:
+                secenekler.append(sahne["ek_secenekler"][0])
+        if sahne_no == "ferman_4":
+            if "sinan_uyari" in b and b["sinan_uyari"] == True:
+                secenekler.append(sahne["ek_secenekler"][0])
+        if sahne_no == "teftis":
+            if "riza_kusur" in b and b["riza_kusur"] == True:
+                secenekler.append(sahne["ek_secenekler"][0])
+            if d["sir"] >= 5:
+                secenekler.append(sahne["ek_secenekler"][1])
+            if durum["iliskiler"]["sinan"] >= 7:
+                secenekler.append(sahne["ek_secenekler"][2])
+        if sahne_no == "son_gece":
+            if d["itibar"] >= 8 and d["nufuz"] >= 6:
+                secenekler.append(sahne["ek_secenekler"][0])
         print("Itibar:", d["itibar"],"Nufuz:", d["nufuz"],"Sir:", d["sir"], "Tehlike:", d["tehlike"])
         print()
         i=0
@@ -343,7 +341,7 @@ def oyna(durum):
                     if sira<= len(secenekler):
                         secim=secenekler[sira - 1]
                         continue
-            print("1 ile", len("secenekler"),"arasinda bir sayi yaz")
+            print("1 ile", len(secenekler),"arasinda bir sayi yaz")
         secim_uygula(durum,secim)
         kaydet(durum)
 
@@ -386,7 +384,7 @@ def menu():
         if cevap=="1":
             if veri != None:
                 if veri["bitti"]==False:
-                    onay = onay_input("Mevcut kayit silinecek .Emin misin? (e/h)")
+                    onay = input("Mevcut kayit silinecek .Emin misin? (e/h)")
                     onay=onay.lower()
                     if onay != "e":
                         if onay != "evet":
